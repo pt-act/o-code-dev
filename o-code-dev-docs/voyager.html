@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Voyager Integration – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Code Voyager Integration</h1>
+      <p>
+        O-Code-dev includes a first-class integration plan for Code Voyager: a brain/curriculum system that provides
+        persistent memory and structured workflows on top of the base coding agent.
+      </p>
+
+      <h2>What Voyager adds</h2>
+      <ul>
+        <li><strong>Brain</strong> – structured memory of project context, decisions, risks and progress.</li>
+        <li><strong>Curriculum</strong> – task plans and learning paths for complex work.</li>
+        <li><strong>Skills</strong> – reusable, named capabilities that can be refined over time.</li>
+      </ul>
+
+      <h2>High-level design</h2>
+      <p>From the quickstart and investigation docs:</p>
+      <ul>
+        <li>
+          Voyager is implemented as an O-Code plugin (e.g. <code>@opencode-ai/voyager</code>) using the standard
+          plugin hooks.
+        </li>
+        <li>
+          It stores its data under <code>.opencode/voyager/</code> (brain, episodes, curriculum, skills, feedback).
+        </li>
+        <li>
+          It hooks into session lifecycle events (<code>session.created</code>, <code>session.deleted</code>) and
+          experimental compaction hooks to inject and preserve memory.
+        </li>
+      </ul>
+
+      <h2>Brain quickstart (from the spec)</h2>
+      <p>
+        The initial Voyager MVP focuses on the <em>brain</em> – a JSON structure that summarizes what the agent knows
+        about your project:
+      </p>
+      <pre><code>.opencode/voyager/
+  brain.json      # machine-readable
+  brain.md        # human-readable rendering
+  episodes/       # historical snapshots
+</code></pre>
+
+      <p>Key ideas from the quickstart:</p>
+      <ul>
+        <li>
+          On session start, Voyager loads the existing brain (if any) and can inject a Markdown summary into context.
+        </li>
+        <li>
+          On session end, it saves the updated brain and an episode snapshot.
+        </li>
+        <li>
+          A <code>voyager_brain</code> tool exposes the brain for viewing and (later) updating/querying.
+        </li>
+      </ul>
+
+      <h2>Further reading</h2>
+      <ul>
+        <li><code>docs/VOYAGER-INTEGRATION-QUICKSTART.md</code> – implementation checklist and TypeScript examples.</li>
+        <li><code>docs/VOYAGER-INTEGRATION-SUMMARY.md</code> – investigation summary and architectural alignment.</li>
+        <li><code>docs/VOYAGER-INTEGRATION-INVESTIGATION.md</code> – full investigation report.</li>
+        <li><code>O-CODE-VOYAGER-INTEGRATION-PLAN.md</code> – original integration plan.</li>
+      </ul>
+
+      <p>
+        This page is a high-level entry point; for full code snippets and step-by-step tasks, rely on the Voyager
+        documents in the <code>docs/</code> directory and the <code>code-voyager/</code> project.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Voyager integration overview</span>
+      </div>
+    </footer>
+  </body>
+</html>

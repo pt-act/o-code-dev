@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Packages – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Packages Overview</h1>
+      <p>
+        O-Code-dev keeps the upstream OpenCode monorepo layout. This page summarizes package roles in a
+        user-friendly way; see <code>docs/PACKAGES.md</code> for the full reference.
+      </p>
+
+      <h2>Core</h2>
+      <ul>
+        <li>
+          <strong>packages/opencode</strong> – core CLI, server and TUI. This is what you run when you invoke
+          <code>opencode</code>.
+        </li>
+        <li>
+          <strong>packages/sdk</strong> – TypeScript SDK for programmatic access.
+        </li>
+        <li>
+          <strong>packages/plugin</strong> – plugin definitions and helpers.
+        </li>
+      </ul>
+
+      <h2>Interfaces</h2>
+      <ul>
+        <li><strong>packages/app</strong> – main web app (browser UI).</li>
+        <li><strong>packages/ui</strong> – shared UI component library.</li>
+        <li><strong>packages/desktop</strong> – Tauri-based desktop app.</li>
+        <li><strong>packages/web</strong> – marketing/docs site used upstream.</li>
+      </ul>
+
+      <h2>Cloud and admin</h2>
+      <ul>
+        <li><strong>packages/console</strong> – Zen/enterprise console.</li>
+        <li><strong>packages/function</strong> – Cloudflare Worker for real-time sync and sharing.</li>
+        <li><strong>packages/enterprise</strong> – self-hosted enterprise deployment pieces.</li>
+      </ul>
+
+      <h2>Integrations</h2>
+      <ul>
+        <li><strong>sdks/vscode</strong> – VS Code extension.</li>
+        <li><strong>packages/slack</strong> – Slack bot.</li>
+        <li><strong>github/</strong> – GitHub Action and bot.</li>
+      </ul>
+
+      <p>
+        For deeper package-by-package details, dependencies and scripts, see the full
+        <code>docs/PACKAGES.md</code> document in the repository.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Package overview</span>
+      </div>
+    </footer>
+  </body>
+</html>

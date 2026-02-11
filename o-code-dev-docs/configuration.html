@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Configuration – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Configuration</h1>
+      <p>
+        O-Code-dev uses the same configuration model as OpenCode: a JSON/JSONC config file plus environment variables.
+        This page is a user-facing summary; for the full technical reference see <code>docs/CONFIGURATION.md</code> in
+        the repository.
+      </p>
+
+      <h2>Config files and precedence</h2>
+      <ul>
+        <li>Project config: <code>./opencode.json</code> or <code>./opencode.jsonc</code> (highest priority).</li>
+        <li>Global config: <code>~/.config/opencode/config.json</code>.</li>
+        <li>Environment variables (API keys and overrides).</li>
+      </ul>
+
+      <h2>Minimal example</h2>
+      <pre><code>{
+  "$schema": "https://ocode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-20250514",
+  "small_model": "anthropic/claude-haiku-4-5",
+  "default_agent": "build",
+  "theme": "dracula"
+}
+</code></pre>
+
+      <h2>Providers</h2>
+      <p>
+        Providers are configured under the <code>provider</code> key. A common pattern is to set API keys via
+        environment variables:
+      </p>
+      <pre><code>{
+  "provider": {
+    "anthropic": {
+      "options": {
+        "apiKey": "${ANTHROPIC_API_KEY}"
+      }
+    },
+    "openai": {
+      "options": {
+        "apiKey": "${OPENAI_API_KEY}"
+      },
+      "whitelist": ["gpt-4*"]
+    }
+  }
+}
+</code></pre>
+
+      <h2>Agents and permissions</h2>
+      <p>
+        You can override built-in agents or define your own under the <code>agent</code> key. Permissions control tool
+        usage:
+      </p>
+      <pre><code>{
+  "agent": {
+    "build": {
+      "temperature": 0.7,
+      "steps": 100
+    },
+    "reviewer": {
+      "prompt": "You are a security-focused code reviewer.",
+      "mode": "primary"
+    }
+  },
+  "permission": {
+    "bash": "ask",
+    "edit": {
+      "*": "allow",
+      "*.env": "deny",
+      ".git/*": "deny"
+    },
+    "doom_loop": "ask"
+  }
+}
+</code></pre>
+
+      <h2>Environment variables</h2>
+      <p>Common environment variables used with O-Code-dev include:</p>
+      <ul>
+        <li><code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>GOOGLE_API_KEY</code> for providers.</li>
+        <li><code>OPENCODE_MODEL</code> to override the default model.</li>
+        <li><code>OPENCODE_DEBUG</code> to enable debug logging.</li>
+        <li><code>OPENCODE_PORT</code> to change the server port.</li>
+      </ul>
+
+      <p>
+        For the exhaustive list of options (MCP, LSP, server, experimental hooks, etc.), use this page together with
+        the full <code>docs/CONFIGURATION.md</code> in the repo.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Configuration overview</span>
+      </div>
+    </footer>
+  </body>
+</html>

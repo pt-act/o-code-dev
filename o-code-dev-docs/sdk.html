@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SDK – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>TypeScript SDK</h1>
+      <p>
+        The <code>@opencode-ai/sdk</code> package gives you programmatic access to the O-Code-dev server and all of its
+        capabilities. This page summarizes the most common patterns; see <code>docs/SDK.md</code> for the exhaustive
+        reference.
+      </p>
+
+      <h2>Installation</h2>
+      <pre><code>npm install @opencode-ai/sdk
+# or
+bun add @opencode-ai/sdk
+</code></pre>
+
+      <h2>Spawn server and client together</h2>
+      <pre><code>import { createOpencode } from "@opencode-ai/sdk"
+
+const { client, server } = await createOpencode({ port: 4096 })
+
+const session = await client.session.create()
+await client.session.prompt({
+  path: { id: session.data.id },
+  body: {
+    parts: [{ type: "text", text: "Hello from SDK" }],
+  },
+})
+
+await server.close()
+</code></pre>
+
+      <h2>Connect to an existing server</h2>
+      <pre><code>import { createOpencodeClient } from "@opencode-ai/sdk"
+
+const client = createOpencodeClient({
+  baseUrl: "http://localhost:4096",
+  directory: process.cwd(),
+})
+</code></pre>
+
+      <h2>Typical use cases</h2>
+      <ul>
+        <li>Automated code review pipelines.</li>
+        <li>Batch processing of files with AI assistance.</li>
+        <li>Custom frontends that drive O-Code-dev sessions.</li>
+        <li>Programmatic integration tests using the same agent stack.</li>
+      </ul>
+
+      <p>
+        For full details on sessions, events, tools, file APIs, MCP/LSP integration and more, rely on this overview
+        together with the full <code>docs/SDK.md</code> shipped in the repository.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">SDK overview</span>
+      </div>
+    </footer>
+  </body>
+</html>
