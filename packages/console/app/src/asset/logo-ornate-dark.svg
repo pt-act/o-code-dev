@@ -1,0 +1,15 @@
+<svg viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ornate-gradient-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6"/>
+      <stop offset="100%" style="stop-color:#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <path d="M30 10C17.85 10 8 19.85 8 32s9.85 22 22 22 22-9.85 22-22S42.15 10 30 10zm0 36c-7.732 0-14-6.268-14-14s6.268-14 14-14 14 6.268 14 14-6.268 14-14 14z" fill="url(#ornate-gradient-dark)"/>
+  <circle cx="23" cy="28" r="3" fill="#1e293b"/>
+  <path d="M34 28c0 0 2.5-2.5 5 0" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 38c2.5 3 6 4 10 4s7.5-1 10-4" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M3 20L0 32l3 12" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M57 20l3 12-3 12" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="70" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#1e293b">O-Code</text>
+</svg>

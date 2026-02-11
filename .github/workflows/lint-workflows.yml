@@ -1,0 +1,24 @@
+name: lint-workflows
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - "script/pin-actions.ts"
+      - "script/check-actions-pinned.ts"
+  workflow_dispatch:
+
+jobs:
+  check-actions-pinned:
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Ensure GitHub Actions are pinned
+        run: bun script/check-actions-pinned.ts
