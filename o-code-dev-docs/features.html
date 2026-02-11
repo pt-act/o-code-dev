@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Features – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link nav-link-active">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Features</h1>
+      <p>
+        O-Code-dev builds on the upstream OpenCode feature set and keeps the same core behavior, while providing
+        additional documentation, integrations and opinionated guidance. This page summarizes the major capabilities.
+      </p>
+
+      <h2>Core agent features</h2>
+      <ul>
+        <li>Multi-agent system (build, plan, general, explore, compaction, summary, and more).</li>
+        <li>Full file editing, command execution, and project-aware reasoning.</li>
+        <li>Read-only and restricted agents for safer exploration.</li>
+        <li>Custom agents defined via markdown in <code>.opencode/agent/</code>.</li>
+      </ul>
+
+      <h2>Provider support</h2>
+      <ul>
+        <li>First-class support for Anthropic, OpenAI, Google Gemini.</li>
+        <li>Broad compatibility with providers like Groq, OpenRouter, Azure OpenAI, Bedrock, and more.</li>
+        <li>Model variants for controlling reasoning depth and cost.</li>
+        <li>Bring-your-own-key model: you supply the API keys, O-Code-dev routes requests.</li>
+      </ul>
+
+      <h2>Built-in tools</h2>
+      <ul>
+        <li>
+          Filesystem and shell tools: <code>bash</code>, <code>read</code>, <code>edit</code>, <code>write</code>,
+          <code>glob</code>, <code>grep</code>.
+        </li>
+        <li>Search and navigation tools: code search, file search, LSP-backed symbol navigation.</li>
+        <li>Web tools: <code>webfetch</code> and <code>websearch</code> for external content.</li>
+        <li>Experimental tools: batch execution and advanced session management helpers.</li>
+      </ul>
+
+      <h2>Integrations</h2>
+      <ul>
+        <li>VS Code extension for in-editor usage.</li>
+        <li>Slack bot for collaborative conversations.</li>
+        <li>GitHub/GitLab integrations for PR review and automation.</li>
+        <li>Zed editor support via Agent Client Protocol (ACP).</li>
+      </ul>
+
+      <h2>Interfaces</h2>
+      <ul>
+        <li><strong>Terminal UI (TUI)</strong> built with SolidJS and OpenTUI.</li>
+        <li><strong>Web app</strong> for browser-based access.</li>
+        <li><strong>Desktop app</strong> using Tauri for native packaging.</li>
+        <li><strong>Console</strong> for managing Zen/enterprise workspaces.</li>
+      </ul>
+
+      <h2>Extensibility</h2>
+      <ul>
+        <li>Plugin system for adding tools, hooks, and auth flows.</li>
+        <li>MCP client for connecting to external tool servers.</li>
+        <li>LSP integration for rich language intelligence across many languages.</li>
+        <li>SDKs and REST API for programmatic usage and automation.</li>
+      </ul>
+
+      <h2>Where to learn more</h2>
+      <p>
+        For a deeper, implementation-level feature breakdown, refer to the in-repo
+        <code>docs/FEATURES.md</code> file. This web documentation is intended as a user- and operator-friendly
+        overview that you can host on Netlify or Vercel.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Feature overview</span>
+      </div>
+    </footer>
+  </body>
+</html>

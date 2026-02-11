@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Core Concepts – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link nav-link-active">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Core Concepts</h1>
+      <p>
+        O-Code-dev is built on the same client/server architecture as OpenCode, but is packaged and documented as a
+        cohesive distribution. This section introduces the main concepts you will encounter when using it.
+      </p>
+
+      <h2>Sessions</h2>
+      <p>
+        A <strong>session</strong> is a conversation between you and the coding agent, tied to a working directory and a
+        set of files. Sessions keep full history and can be resumed, forked, and shared.
+      </p>
+      <ul>
+        <li>Each session tracks messages, tool calls, and file changes.</li>
+        <li>Sessions can be created from the TUI, web app, desktop app or SDK.</li>
+        <li>O-Code-dev inherits upstream features like compaction, undo/redo, and session diffing.</li>
+      </ul>
+
+      <h2>Agents</h2>
+      <p>
+        <strong>Agents</strong> are configured personas optimized for different workflows (build, plan, analysis, etc.).
+      </p>
+      <ul>
+        <li>
+          The default agent (<code>build</code>) has full file-edit and command-execution capabilities and is intended
+          for day-to-day development.
+        </li>
+        <li>
+          Read-only agents like <code>plan</code> are configured to avoid writing to disk unless explicitly allowed.
+        </li>
+        <li>
+          You can define custom agents via markdown files in <code>.opencode/agent/</code>.
+        </li>
+      </ul>
+
+      <h2>Tools</h2>
+      <p>
+        Tools are callable capabilities the agent can use to interact with your environment.
+      </p>
+      <ul>
+        <li>
+          Core tools include <code>bash</code>, <code>read</code>, <code>edit</code>, <code>write</code>,
+          <code>glob</code>, and <code>grep</code>.
+        </li>
+        <li>
+          Additional tools provide features like web search, MCP integration, LSP status, and batch operations.
+        </li>
+        <li>
+          Permissions control which tools are allowed or require confirmation; see <code>docs/FEATURES.md</code> for
+          a full list.
+        </li>
+      </ul>
+
+      <h2>Providers and models</h2>
+      <p>
+        O-Code-dev supports the same broad set of AI providers as OpenCode, via the Vercel AI SDK.
+      </p>
+      <ul>
+        <li>
+          You can configure Anthropic, OpenAI, Google, Groq, OpenRouter and many others via environment variables and
+          the <code>provider</code> section of your <code>opencode.json</code>.
+        </li>
+        <li>
+          The <code>model</code> and <code>small_model</code> fields control default and fast/analysis models.
+        </li>
+        <li>
+          O-Code-dev focuses on sensible, documented defaults and encourages you to bring your own keys.
+        </li>
+      </ul>
+
+      <h2>Interfaces</h2>
+      <p>
+        The same core server can be driven by multiple user interfaces:
+      </p>
+      <ul>
+        <li><strong>TUI</strong> for terminal-centric workflows.</li>
+        <li><strong>Web app</strong> for browser use.</li>
+        <li><strong>Desktop app</strong> for native windowed usage.</li>
+        <li><strong>IDE integrations</strong> such as VS Code and Zed (ACP).</li>
+        <li><strong>Slack bot</strong> and GitHub/GitLab integrations for collaboration.</li>
+      </ul>
+
+      <h2>Configuration and steering</h2>
+      <p>
+        Behavior is primarily controlled by:
+      </p>
+      <ul>
+        <li>
+          <code>opencode.json</code> or <code>opencode.jsonc</code> in your project root (model, permissions,
+          keybinds, server options, etc.).
+        </li>
+        <li>
+          <strong>Steering files</strong> in <code>.opencode/steering/</code>, which provide rich product and
+          technical context.
+        </li>
+        <li>
+          <strong>Agent definitions</strong> in <code>.opencode/agent/</code>, which tailor the behavior of individual
+          agents.
+        </li>
+      </ul>
+
+      <p>
+        For a deeper architecture view, see the main <code>docs/ARCHITECTURE.md</code> file in the repository. This
+        docs site focuses on user-facing explanations, while the in-repo docs go into implementation details.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Core concepts</span>
+      </div>
+    </footer>
+  </body>
+</html>

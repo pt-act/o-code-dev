@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Getting Started – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link nav-link-active">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Getting Started with O-Code-dev</h1>
+      <p>
+        This guide helps you go from zero to a running O-Code-dev instance. It assumes you are familiar with basic
+        command-line usage, but you do not need prior experience with OpenCode.
+      </p>
+
+      <h2>1. Prerequisites</h2>
+      <ul>
+        <li>macOS, Linux, or WSL on Windows</li>
+        <li><code>git</code> installed</li>
+        <li><code>bun</code> (recommended) or Node.js 22+ installed</li>
+        <li>Optionally: API keys for Anthropic, OpenAI, or other providers</li>
+      </ul>
+
+      <h2>2. Clone the repository</h2>
+      <p>Clone the O-Code-dev repository and enter the directory:</p>
+      <pre><code>git clone &lt;YOUR_O_CODE_DEV_REPO_URL&gt;
+cd o-code-dev
+</code></pre>
+
+      <h2>3. Install dependencies</h2>
+      <p>Use <code>bun</code> to install dependencies at the root:</p>
+      <pre><code>bun install
+</code></pre>
+      <p>
+        This will install all workspace dependencies declared in <code>package.json</code> and the
+        <code>packages/</code> directory.
+      </p>
+
+      <h2>4. Configure providers (optional but recommended)</h2>
+      <p>
+        O-Code-dev inherits the provider configuration model from OpenCode. At minimum, set an API key for at least one
+        provider you want to use, for example Anthropic:
+      </p>
+      <pre><code>export ANTHROPIC_API_KEY="sk-ant-..."
+</code></pre>
+      <p>
+        For more advanced configuration (multiple providers, custom models, permissions), see the main configuration
+        documentation in <code>docs/CONFIGURATION.md</code> in the repository.
+      </p>
+
+      <h2>5. Run the core O-Code agent</h2>
+      <p>
+        The core CLI and TUI are provided by the <code>packages/opencode</code> package. From the repository root you
+        can launch the TUI with a single command:
+      </p>
+      <pre><code>bun run dev
+</code></pre>
+      <p>
+        This starts the OpenCode TUI (now running with O-Code-dev's configuration and code) and opens a new session in
+        your current project directory.
+      </p>
+
+      <h2>6. Explore the web and desktop interfaces</h2>
+      <p>
+        O-Code-dev retains the upstream web and desktop experiences. Typical local workflows include:
+      </p>
+      <ul>
+        <li>
+          <strong>Web app</strong> (browser-based UI): see <code>packages/app</code> for the SolidJS web application.
+        </li>
+        <li>
+          <strong>Desktop app</strong>: see <code>packages/desktop</code> if you want to build a local desktop binary.
+        </li>
+        <li>
+          <strong>Console / Zen console</strong>: see <code>packages/console</code> for the administration console.
+        </li>
+      </ul>
+      <p>
+        For detailed, step-by-step instructions on running each interface, refer to the architecture and features docs
+        in the main repository under <code>docs/</code>.
+      </p>
+
+      <h2>7. Next steps</h2>
+      <ul>
+        <li>Read about the <a href="./concepts.html">core concepts</a> that underpin O-Code-dev.</li>
+        <li>Review the <a href="./features.html">feature breakdown</a> to see what is available.</li>
+        <li>
+          If you are coming from OpenCode, check the
+          <a href="./opencode-comparison.html">O-Code vs OpenCode</a> page for the key behavioral differences.
+        </li>
+      </ul>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Getting started guide</span>
+      </div>
+    </footer>
+  </body>
+</html>

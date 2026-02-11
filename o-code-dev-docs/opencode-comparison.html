@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>O-Code-dev vs OpenCode – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link nav-link-active">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>O-Code-dev vs OpenCode</h1>
+      <p>
+        O-Code-dev is built directly from the OpenCode codebase but is maintained as an opinionated distribution. This
+        page summarizes the relationship and highlights where O-Code-dev focuses its improvements.
+      </p>
+
+      <h2>Relationship to upstream</h2>
+      <ul>
+        <li>
+          O-Code-dev starts from the upstream OpenCode monorepo structure (core CLI/server, web, desktop, SDKs,
+          integrations).
+        </li>
+        <li>
+          It keeps the same overall architecture described in the main <code>docs/ARCHITECTURE.md</code> file.
+        </li>
+        <li>
+          Changes are primarily in configuration, integrations, and additional documentation and workflows.
+        </li>
+      </ul>
+
+      <h2>Goals of O-Code-dev</h2>
+      <ul>
+        <li>Make it easier to understand the system as a whole through curated documentation.</li>
+        <li>Highlight and package integrations such as Voyager more clearly for end users.</li>
+        <li>Provide a distribution that is friendlier to self-hosters and operators.</li>
+      </ul>
+
+      <h2>Feature comparison (high level)</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>OpenCode</th>
+              <th>O-Code-dev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core agent capabilities</td>
+              <td>Full-featured CLI/server/TUI, agents, tools, providers.</td>
+              <td>Same core capabilities, tracking upstream behavior.</td>
+            </tr>
+            <tr>
+              <td>Documentation</td>
+              <td>Official docs hosted on <code>opencode.ai</code>.</td>
+              <td>
+                Retains upstream docs in <code>docs/</code> and adds this standalone docs site for any audience, ready
+                to be deployed independently.
+              </td>
+            </tr>
+            <tr>
+              <td>Voyager integration</td>
+              <td>Not emphasized by default.</td>
+              <td>
+                Includes dedicated Voyager integration docs under <code>docs/</code> and positions it as a first-class
+                workflow.
+              </td>
+            </tr>
+            <tr>
+              <td>Configuration examples</td>
+              <td>Primarily in upstream docs.</td>
+              <td>
+                Additional, curated configuration and steering guidance in this distribution, aimed at practical
+                self-hosting.
+              </td>
+            </tr>
+            <tr>
+              <td>Distribution</td>
+              <td>Official releases and installers provided by Anomaly.</td>
+              <td>
+                Built for you to host and ship under your own branding and deployment setup, while staying close to
+                upstream.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Understanding changes over time</h2>
+      <p>
+        The exact differences between a given O-Code-dev commit and upstream OpenCode will evolve over time. To perform
+        a precise diff at any point:
+      </p>
+      <ol>
+        <li>Identify the upstream OpenCode commit hash you are tracking.</li>
+        <li>Add the OpenCode repository as a remote in your local clone.</li>
+        <li>Use <code>git diff</code> between that commit and your O-Code-dev branch.</li>
+      </ol>
+      <pre><code>git remote add upstream https://github.com/anomalyco/opencode.git
+# fetch upstream changes
+git fetch upstream
+# compare current branch to a specific upstream commit or branch
+git diff upstream/dev...HEAD
+</code></pre>
+
+      <p>
+        This docs site focuses on the conceptual and practical differences, not a line-by-line diff. For a deep
+        engineering audit, refer to the repository history and the architecture and features documentation under
+        <code>docs/</code>.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Comparison with upstream OpenCode</span>
+      </div>
+    </footer>
+  </body>
+</html>
