@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Voyager IDE Adapters – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Voyager IDE Adapters</h1>
+      <p>
+        The <code>code-voyager/docs/ide-adapters.md</code> document explains how Code Voyager supports multiple IDEs
+        through an adapter interface. This is relevant to O-Code-dev because the same memory and skill system can be
+        driven from different environments.
+      </p>
+
+      <h2>Available adapters</h2>
+      <ul>
+        <li>
+          <strong>Claude Code</strong> (<code>claude_code</code>) – fully automatic via hooks; best for Claude Code users.
+        </li>
+        <li>
+          <strong>Generic CLI</strong> (<code>generic_cli</code>) – works in any terminal/editor; manual session
+          management.
+        </li>
+        <li>
+          Planned adapters for VS Code, JetBrains, Vim/Neovim and generic LSP.
+        </li>
+      </ul>
+
+      <h2>Adapter selection</h2>
+      <p>Adapters are configured in <code>.voyager/config.toml</code>, for example:</p>
+      <pre><code>[voyager]
+ide_adapter = "generic_cli"
+state_dir = ".voyager"
+skills_dir = ".voyager/skills"
+
+[ide.generic_cli]
+auto_save_brain = true
+verbose = true
+</code></pre>
+
+      <h2>Custom adapters</h2>
+      <p>
+        The spec also shows how to implement your own IDE adapter by subclassing an <code>IDEAdapter</code> interface
+        in Python and registering it with Voyager. This is how new editors can plug into the same brain/curriculum/skill
+        system.
+      </p>
+
+      <p>
+        O-Code-dev integrates with this architecture at a higher level: by hosting the Voyager logic via plugins and
+        aligning storage conventions, it becomes one of the environments that can benefit from these adapters and
+        memory semantics.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Voyager IDE adapters overview</span>
+      </div>
+    </footer>
+  </body>
+</html>

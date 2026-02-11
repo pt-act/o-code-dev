@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Universal Code Voyager – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <h1>Universal Code Voyager</h1>
+      <p>
+        The <code>code-voyager/UNIVERSAL_README.md</code> describes a universal version of Code Voyager: a
+        CLI-first memory and skill system that works with any IDE and any AI provider. This page summarizes how that
+        vision relates to O-Code-dev.
+      </p>
+
+      <h2>Universal adapters</h2>
+      <p>Universal Code Voyager introduces:</p>
+      <ul>
+        <li><strong>IDE adapters</strong> – Claude Code, generic CLI, VS Code, Emacs, Sublime, generic LSP, and more.</li>
+        <li>
+          <strong>AI provider adapters</strong> – Anthropic, OpenAI, Gemini, Cohere, Ollama, OpenRouter, Azure, Together,
+          Fireworks.
+        </li>
+        <li>
+          <strong>Flexible storage</strong> – typically under <code>.voyager/</code>, carrying memory with the project.
+        </li>
+      </ul>
+
+      <h2>Core features</h2>
+      <p>Consistent across IDEs/providers:</p>
+      <ul>
+        <li><strong>Session brain</strong> – persistent state about your work.</li>
+        <li><strong>Curriculum planner</strong> – structured task plans.</li>
+        <li><strong>Skill factory</strong> – propose and scaffold reusable skills.</li>
+        <li><strong>Skill retrieval and refinement</strong> – search and improve skills over time.</li>
+      </ul>
+
+      <h2>Why it matters for O-Code-dev</h2>
+      <p>
+        O-Code-dev's Voyager integration work is aligned with this universal design: it aims to host Voyager-like
+        memory, skills and curriculum inside the O-Code agent environment (via plugins and storage under
+        <code>.opencode/voyager/</code>), while remaining compatible with the upstream universal vision.
+      </p>
+
+      <p>
+        For the full story (providers, editor integrations, migration from Claude Code, custom adapters), read
+        <code>code-voyager/UNIVERSAL_README.md</code> in this repo.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Universal Code Voyager summary</span>
+      </div>
+    </footer>
+  </body>
+</html>
