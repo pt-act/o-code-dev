@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Steering – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <div class="page-layout">
+        <aside class="page-sidebar">
+          <h2>Navigation</h2>
+
+          <div class="page-sidebar-section">
+            <h3>Deep Dives</h3>
+            <ul>
+              <li><a href="./architecture.html">Architecture</a></li>
+              <li><a href="./packages.html">Packages</a></li>
+              <li><a href="./configuration.html">Configuration</a></li>
+              <li><a href="./context-compaction.html">Context Compaction</a></li>
+            </ul>
+          </div>
+
+          <div class="page-sidebar-section">
+            <h3>Voyager</h3>
+            <ul>
+              <li><a href="./voyager.html">Integration Overview</a></li>
+              <li><a href="./voyager-universal.html">Universal Voyager</a></li>
+              <li><a href="./voyager-ide-adapters.html">IDE Adapters</a></li>
+            </ul>
+          </div>
+
+          <div class="page-sidebar-section">
+            <h3>Reference</h3>
+            <ul>
+              <li><a href="./sdk.html">TypeScript SDK</a></li>
+              <li><a href="./steering.html">Steering</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="page-content">
+          <h1>Steering</h1>
+      <p>
+        Steering files are persistent markdown documents that provide project knowledge to O-Code-dev. They are loaded
+        into the system prompt so you do not need to repeat context in every session.
+      </p>
+
+      <h2>Where steering lives</h2>
+      <pre><code>~/.opencode/steering/          # Global defaults
+.opencode/steering/            # Workspace-specific steering
+</code></pre>
+      <p>
+        Workspace steering overrides global steering when files share the same name.
+      </p>
+
+      <h2>Foundational files</h2>
+      <ul>
+        <li><code>product.md</code> – product vision, users, goals.</li>
+        <li><code>tech.md</code> – tech stack, frameworks, conventions.</li>
+        <li><code>structure.md</code> – project structure and naming.</li>
+      </ul>
+
+      <h2>File references</h2>
+      <p>You can inline workspace files with a special syntax:</p>
+      <pre><code>#[[file:package.json]]
+#[[file:tsconfig.json]]
+</code></pre>
+
+      <h2>CLI helpers</h2>
+      <pre><code>opencode steering list
+opencode steering show product.md
+opencode steering init        # create templates
+opencode steering validate    # check references and sizes
+</code></pre>
+
+      <p>
+        For detailed examples and best practices, see the full <code>docs/steering.md</code> document in the
+        repository. This page gives the mental model; the in-repo doc covers every edge case.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Steering overview</span>
+      </div>
+    </footer>
+  </body>
+</html>

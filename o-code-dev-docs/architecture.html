@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Architecture – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <div class="page-layout">
+        <aside class="page-sidebar">
+          <h2>Navigation</h2>
+
+          <div class="page-sidebar-section">
+            <h3>Deep Dives</h3>
+            <ul>
+              <li><a href="./architecture.html">Architecture</a></li>
+              <li><a href="./packages.html">Packages</a></li>
+              <li><a href="./configuration.html">Configuration</a></li>
+              <li><a href="./context-compaction.html">Context Compaction</a></li>
+            </ul>
+          </div>
+
+          <div class="page-sidebar-section">
+            <h3>Voyager</h3>
+            <ul>
+              <li><a href="./voyager.html">Integration Overview</a></li>
+              <li><a href="./voyager-universal.html">Universal Voyager</a></li>
+              <li><a href="./voyager-ide-adapters.html">IDE Adapters</a></li>
+            </ul>
+          </div>
+
+          <div class="page-sidebar-section">
+            <h3>Reference</h3>
+            <ul>
+              <li><a href="./sdk.html">TypeScript SDK</a></li>
+              <li><a href="./steering.html">Steering</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="page-content">
+          <h1>Architecture</h1>
+      <p>
+        O-Code-dev follows the same client/server architecture as upstream OpenCode. The core business logic runs in a
+        server that exposes a REST + SSE API, and multiple clients (TUI, web, desktop, IDE, Slack, etc.) drive that
+        server.
+      </p>
+
+      <h2>System overview</h2>
+      <p>From <code>docs/ARCHITECTURE.md</code>:</p>
+      <ul>
+        <li>Core server implemented in <code>packages/opencode</code> (CLI, TUI, REST API, tools, providers).</li>
+        <li>Web UI in <code>packages/app</code>, desktop app in <code>packages/desktop</code>, marketing/docs in <code>packages/web</code>.</li>
+        <li>Admin/Zen console in <code>packages/console</code> with its own core, migrations and functions.</li>
+        <li>SDK and plugins as separate packages consumed by all of the above.</li>
+      </ul>
+
+      <h2>Monorepo layout</h2>
+      <p>
+        The monorepo is organized around clear package domains (core, frontend, cloud, integrations, utilities). For a
+        detailed package-by-package breakdown, see <a href="./packages.html">Packages</a> and the
+        <code>docs/PACKAGES.md</code> file.
+      </p>
+
+      <h2>Key design choices</h2>
+      <ul>
+        <li>Bun + TypeScript as the primary runtime and language.</li>
+        <li>SolidJS for TUI and web UIs, Tauri for the desktop shell.</li>
+        <li>Hono + Cloudflare Workers for HTTP APIs, SST for infrastructure.</li>
+        <li>Auto-generated SDK from an OpenAPI spec to keep clients and server in sync.</li>
+      </ul>
+
+      <p>
+        For diagrams, data flow descriptions and a complete component-level description, use this page together with
+        the full <code>docs/ARCHITECTURE.md</code> document in the repository.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Architecture overview</span>
+      </div>
+    </footer>
+  </body>
+</html>

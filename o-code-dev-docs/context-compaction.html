@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Context Compaction – O-Code-dev Docs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">O-Code-dev</div>
+        <nav class="nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./getting-started.html" class="nav-link">Getting Started</a>
+          <a href="./concepts.html" class="nav-link">Core Concepts</a>
+          <a href="./features.html" class="nav-link">Features</a>
+          <a href="./opencode-comparison.html" class="nav-link">O-Code vs OpenCode</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main page">
+      <div class="page-layout">
+        <aside class="page-sidebar">
+          <h2>Navigation</h2>
+
+          <div class="page-sidebar-section">
+            <h3>Deep Dives</h3>
+            <ul>
+              <li><a href="./architecture.html">Architecture</a></li>
+              <li><a href="./packages.html">Packages</a></li>
+              <li><a href="./configuration.html">Configuration</a></li>
+              <li><a href="./context-compaction.html">Context Compaction</a></li>
+            </ul>
+          </div>
+
+          <div class="page-sidebar-section">
+            <h3>Voyager</h3>
+            <ul>
+              <li><a href="./voyager.html">Integration Overview</a></li>
+              <li><a href="./voyager-universal.html">Universal Voyager</a></li>
+              <li><a href="./voyager-ide-adapters.html">IDE Adapters</a></li>
+            </ul>
+          </div>
+
+          <div class="page-sidebar-section">
+            <h3>Reference</h3>
+            <ul>
+              <li><a href="./sdk.html">TypeScript SDK</a></li>
+              <li><a href="./steering.html">Steering</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="page-content">
+          <h1>Context Compaction</h1>
+      <p>
+        Long-running sessions can easily exceed a model's context window. The context compaction system is designed to
+        keep conversations usable and efficient, even after many iterations, without silently dropping important
+        information.
+      </p>
+
+      <h2>Problem and goal</h2>
+      <p>From the spec:</p>
+      <ul>
+        <li>
+          OpenCode's original compaction approach could suffer from <strong>exponential context growth</strong> across
+          multiple compactions.
+        </li>
+        <li>
+          The goal is to keep context size roughly stable over many compactions while remaining transparent and safe.
+        </li>
+      </ul>
+
+      <h2>Boundary rule</h2>
+      <p>
+        The key innovation is the <strong>boundary rule</strong>: each compaction creates a <code>CompactionEvent</code>
+        that records a <code>boundaryMessageId</code>. On the next compaction, only messages after that boundary are
+        loaded, ensuring context size does not grow on every cycle.
+      </p>
+      <pre><code>Without boundaries:
+  1st compaction: 200 msgs → 51 items
+  2nd compaction: 51 msgs → 52 items
+  3rd compaction: 52 msgs → 53 items
+
+With boundaries:
+  1st compaction: 200 msgs → event(boundary=msg150) + 50 recent
+  2nd compaction: only msgs &gt; msg150 + event → stable size
+  3rd compaction: same pattern → stable size
+</code></pre>
+
+      <h2>Layers of compaction</h2>
+      <p>The spec defines multiple layers:</p>
+      <ul>
+        <li><strong>Layer 1 – Prune</strong>: drop or compact heavy tool outputs first.</li>
+        <li><strong>Layer 2 – Summarize</strong>: LLM-generated summaries for older parts of the conversation.</li>
+        <li><strong>Layer 3 – Handoff</strong>: agent-specific preservation for future handoffs (future work).</li>
+        <li><strong>Layer 4 – Full</strong>: emergency, more aggressive compaction when extremely full.</li>
+      </ul>
+
+      <h2>User control and visibility</h2>
+      <p>The design includes:</p>
+      <ul>
+        <li>Automatic compaction when context crosses configured thresholds.</li>
+        <li>Manual commands like <code>opencode compact</code> and <code>opencode context status</code>.</li>
+        <li>A pin system to protect critical messages from ever being compacted.</li>
+        <li>Export/import to preserve knowledge across session resets.</li>
+      </ul>
+
+      <h2>More details</h2>
+      <ul>
+        <li>
+          <code>specs/context-compaction-opencode/README.md</code> – high-level overview and key concepts.
+        </li>
+        <li><code>specs/context-compaction-opencode/spec.md</code> – full technical specification.</li>
+        <li><code>specs/context-compaction-opencode/tasks.md</code> – detailed implementation plan.</li>
+        <li><code>docs/FEATURES.md</code> – how compaction fits into overall session management.</li>
+      </ul>
+
+      <p>
+        This page is intentionally conceptual. For developers implementing or auditing the system, the spec and tasks
+        documents provide the complete design, data structures and test strategy.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>O-Code-dev Docs</span>
+        <span class="footer-meta">Context compaction overview</span>
+      </div>
+    </footer>
+  </body>
+</html>
